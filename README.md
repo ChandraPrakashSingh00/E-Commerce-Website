@@ -100,6 +100,32 @@ These are in `server/.env`:
 | `MONGODB_URI` | Address and name of the database |
 | `CLIENT_URL` | Address of the website, which is allowed to call the server |
 
+## Put it online with Vercel
+
+`vercel.json` tells Vercel to deploy the website and the server together, at one
+address. The database has to be online too, because Vercel cannot reach the
+MongoDB on your computer.
+
+1. In Vercel, import this repository. Leave **Root Directory** empty, so that both
+   `client` and `server` are deployed.
+2. Open the project's **Storage** tab and add **MongoDB Atlas** with the free plan.
+   This sets `MONGODB_URI` for the project.
+3. Add the sample products to the online database. Copy the value of
+   `MONGODB_URI` from **Settings > Environment Variables**, then run this in the
+   `server` folder with PowerShell:
+
+   ```powershell
+   $env:MONGODB_URI = "paste the value here"
+   npm run seed
+   ```
+
+4. Redeploy the project, because a new setting works only after a new deployment.
+5. Open `/api/health` on your website. It should show
+   `{"status":"ok","database":"connected"}`.
+
+`MONGODB_URI` contains the database password. Never put it in a file that goes to
+GitHub.
+
 ## Folders
 
 ```text
@@ -114,6 +140,7 @@ server/               the API (Express)
   src/routes/         products, orders, coupons
   src/seed.js         sample products and coupon
 docs/screenshots/     pictures used in this file
+vercel.json           how Vercel deploys the website and the server
 ```
 
 ## API
