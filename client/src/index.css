@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/bricolage-grotesque";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-sans);
+
+  --color-ink: #141c1a;
+  --color-muted: #566562;
+  --color-line: #d9e0de;
+  --color-brand: #14201d;
+  --color-brand-dark: #0b1311;
+  --color-marigold: #f5b83d;
+  --color-tile: #f2f4f3;
+  --color-star: #d98a00;
+
+  /* Order status colours, see StatusBadge.jsx */
+  --color-tint-sky: #d3e4f5;
+  --color-tint-peach: #fbd9c3;
+  --color-tint-lilac: #e0daf4;
+  --color-tint-sage: #d2e7cf;
+  --color-tint-butter: #fae5a0;
+
+  /* Fills the line under the banner; its time is set in Banner.jsx */
+  --animate-fill: fill 6s linear forwards;
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display tracking-tight;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto max-w-7xl px-4 sm:px-6;
+  }
+
+  .product-grid {
+    @apply mt-7 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-12;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-marigold px-7 py-3.5 font-semibold text-brand-dark transition-colors hover:bg-brand hover:text-white disabled:opacity-60;
+  }
+
+  /* Our own arrow, because the browser's sits too close to a round edge. */
+  .select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2314201d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 1rem;
+  }
+
+  /* Soft studio light behind every product photo. */
+  .studio {
+    background: radial-gradient(circle at 50% 42%, #f8f9f8, #dfe4e2 95%);
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 transition-colors hover:border-brand;
+  }
+}
