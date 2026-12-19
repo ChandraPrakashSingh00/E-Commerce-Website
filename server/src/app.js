@@ -27,8 +27,12 @@ app.use(async (req, res, next) => {
   next()
 })
 
-app.get('/api/health', (req, res) => {
-  const dbConnected = mongoose.connection.readyState === 1
+app.get('/api/health', async (req, res) => {
+  // Ask the database itself. After a pause, a server on Vercel looks disconnected
+  // until its next query, although everything works.
+  const dbConnected = await mongoose.connection.db
+    .command({ ping: 1 })
+    .then(() => true, () => false)
   res.status(dbConnected ? 200 : 503).json({
     status: dbConnected ? 'ok' : 'error',
     database: dbConnected ? 'connected' : 'disconnected',
